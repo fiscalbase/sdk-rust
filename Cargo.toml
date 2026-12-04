@@ -1,0 +1,28 @@
+[package]
+name = "fiscalbase"
+version = "1.0.0"
+edition = "2024"
+description = "Async Rust client for Fiscalbase's public electronic invoicing API in Ecuador"
+license = "Apache-2.0"
+repository = "https://github.com/fiscalbase/sdk-rust"
+readme = "README.md"
+keywords = ["fiscalbase", "ecuador", "sri", "invoicing"]
+categories = ["api-bindings"]
+
+[dependencies]
+async-stream = "0.3"
+futures-core = "0.3"
+httpdate = "1"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "multipart", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+standardwebhooks = "1.4.2"
+thiserror = "2"
+time = { version = "0.3", features = ["parsing"] }
+tokio = { version = "1", features = ["time"] }
+
+[dev-dependencies]
+futures-util = "0.3"
+hegeltest = "0.54.3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util", "test-util"] }
+wiremock = "0.6"
