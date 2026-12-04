@@ -10,14 +10,12 @@ Consulta un contribuyente por RUC o cédula desde tu servidor. Con el mismo clie
 
 ## Instalación
 
-El crate `fiscalbase` aún no está publicado en crates.io. Desde tu aplicación, añade el SDK directamente desde el repositorio público y activa Tokio para los ejemplos:
+Desde tu aplicación, añade el SDK desde crates.io y activa Tokio para los ejemplos:
 
 ```sh
-cargo add --git https://github.com/fiscalbase/sdk-rust.git fiscalbase
+cargo add fiscalbase
 cargo add tokio --features macros,rt-multi-thread
-```
-
-Si necesitas fijar una revisión, añade `--rev <commit>` al primer comando. Guarda la clave en la variable de entorno `FISCALBASE_API_KEY` del servidor. Usa una clave de [Sandbox](https://sandbox.fiscalbase.io/sign-up) para probar sin emitir comprobantes con validez tributaria.
+``` Guarda la clave en la variable de entorno `FISCALBASE_API_KEY` del servidor. Usa una clave de [Sandbox](https://sandbox.fiscalbase.io/sign-up) para probar sin emitir comprobantes con validez tributaria.
 
 ## Consulta un contribuyente
 
@@ -181,4 +179,4 @@ Usa Rust estable y Cargo. `cargo test --locked` prueba el cliente contra un serv
 
 ## In English
 
-Use this async Rust client to look up an Ecuadorian taxpayer by RUC or cédula. Try the fictional Sandbox RUC `1790012345001`. To invoice an order, preview it, issue it with a stable idempotency key, and wait for a verified `invoice.authorized` event before delivering the XML or PDF. The `fiscalbase` crate is not yet on crates.io; install it from GitHub with `cargo add --git https://github.com/fiscalbase/sdk-rust.git fiscalbase`.
+Use this async Rust client to look up an Ecuadorian taxpayer by RUC or cédula. Try the fictional Sandbox RUC `1790012345001`. To invoice an order, preview it, issue it with a stable idempotency key, and wait for a verified `invoice.authorized` event before delivering the XML or PDF. Install the `fiscalbase` crate from crates.io with `cargo add fiscalbase`.
