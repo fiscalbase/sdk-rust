@@ -10,20 +10,20 @@ Consulta un contribuyente por RUC o cédula desde tu servidor. Con el mismo clie
 
 ## Instalación
 
-La crate `fiscalbase` aún no está publicada en crates.io. Desde un checkout de este repositorio, añade la dependencia por ruta a tu aplicación y activa Tokio para los ejemplos:
+El crate `fiscalbase` aún no está publicado en crates.io. Desde tu aplicación, añade el SDK directamente desde el repositorio público y activa Tokio para los ejemplos:
 
 ```sh
-cargo add fiscalbase --path ../sdk-rust
+cargo add --git https://github.com/fiscalbase/sdk-rust.git fiscalbase
 cargo add tokio --features macros,rt-multi-thread
 ```
 
-Ajusta la ruta a tu copia. Guarda la clave en la variable de entorno `FISCALBASE_API_KEY` del servidor. Usa una clave de [Sandbox](https://sandbox.fiscalbase.io/sign-up) para probar sin emitir comprobantes con validez tributaria.
+Si necesitas fijar una revisión, añade `--rev <commit>` al primer comando. Guarda la clave en la variable de entorno `FISCALBASE_API_KEY` del servidor. Usa una clave de [Sandbox](https://sandbox.fiscalbase.io/sign-up) para probar sin emitir comprobantes con validez tributaria.
 
 ## Consulta un contribuyente
 
 El RUC `1790012345001` es ficticio y sirve para probar en Sandbox. La consulta no crea un contacto ni emite una factura:
 
-```no_run
+```rust,no_run
 use fiscalbase::Fiscalbase;
 
 #[tokio::main]
@@ -48,7 +48,7 @@ Con un RUC, `name` es la razón social. Con una cédula, es el nombre del titula
 
 Primero calcula los importes sin emitir. Al confirmar el pedido, envía la misma venta con el `preview_id` y una clave de idempotencia que ya hayas guardado con el pedido. Los importes se escriben como cadenas decimales.
 
-```no_run
+```rust,no_run
 use fiscalbase::{Fiscalbase, models::{
     CreateInvoice, InvoiceLine, InvoicePayment, IssueOptions, Iva, IvaRate,
     LineTax, PaymentMethod, SaleBuyer,
