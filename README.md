@@ -181,4 +181,4 @@ Usa Rust estable y Cargo. `cargo test --locked` prueba el cliente contra un serv
 
 ## In English
 
-Use this async Rust client to look up an Ecuadorian taxpayer by RUC or cédula. Try the fictional Sandbox RUC `1790012345001`. To invoice an order, preview it, issue it with a stable idempotency key, and wait for a verified `invoice.authorized` event before delivering the XML or PDF. The `fiscalbase` crate is not yet on crates.io; install it from a local checkout with `cargo add fiscalbase --path ../sdk-rust`.
+Use this async Rust client to look up an Ecuadorian taxpayer by RUC or cédula. Try the fictional Sandbox RUC `1790012345001`. To invoice an order, preview it, issue it with a stable idempotency key, and wait for a verified `invoice.authorized` event before delivering the XML or PDF. The `fiscalbase` crate is not yet on crates.io; install it from GitHub with `cargo add --git https://github.com/fiscalbase/sdk-rust.git fiscalbase`.
