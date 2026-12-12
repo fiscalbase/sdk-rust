@@ -734,6 +734,7 @@ impl Fiscalbase {
                 "category_id",
                 "barcode",
                 "favorite",
+                "fallback",
                 "archived",
                 "created_at[gte]",
                 "created_at[lte]",
@@ -1174,6 +1175,19 @@ impl Fiscalbase {
     }
 }
 impl Fiscalbase {
+    #[doc = "Set a purchase settlement's tax support. `PUT /v1/ec/purchase-settlements/{id}/tax-support`."]
+    pub async fn ec_set_settlement_tax_support(
+        &self,
+        id: &str,
+        body: &EcSetSettlementTaxSupportBody,
+    ) -> Result<Response<()>> {
+        let url = self.url(&["v1", "ec", "purchase-settlements", id, "tax-support"])?;
+        let req = self.http.request(Method::PUT, url);
+        let req = req.json(body);
+        self.empty(req).await
+    }
+}
+impl Fiscalbase {
     #[doc = "Preview an ATS. `GET /v1/ec/ats/{period}`."]
     pub async fn ec_get_ats(&self, period: &str) -> Result<Response<Ats>> {
         let url = self.url(&["v1", "ec", "ats", period])?;
@@ -1444,54 +1458,6 @@ impl Fiscalbase {
     pub async fn get_usage(&self) -> Result<Response<Usage>> {
         let url = self.url(&["v1", "usage"])?;
         let req = self.http.request(Method::GET, url);
-        self.json(req).await
-    }
-}
-impl Fiscalbase {
-    #[doc = "List the held sales. `GET /v1/ec/held-documents`."]
-    pub async fn ec_list_held_documents(
-        &self,
-        options: &EcListDocumentTimelineOptions,
-    ) -> Result<Response<HeldDocumentList>> {
-        let mut url = self.url(&["v1", "ec", "held-documents"])?;
-        crate::client::query(
-            &mut url,
-            options,
-            &[
-                "limit",
-                "cursor",
-                "created_at[gte]",
-                "created_at[lte]",
-                "updated_at[gte]",
-                "updated_at[lte]",
-            ],
-        )?;
-        let req = self.http.request(Method::GET, url);
-        self.json(req).await
-    }
-}
-impl Fiscalbase {
-    #[doc = "Retrieve a held sale. `GET /v1/ec/held-documents/{id}`."]
-    pub async fn ec_get_held_document(&self, id: &str) -> Result<Response<HeldDocument>> {
-        let url = self.url(&["v1", "ec", "held-documents", id])?;
-        let req = self.http.request(Method::GET, url);
-        self.json(req).await
-    }
-}
-impl Fiscalbase {
-    #[doc = "Discard a held sale. `POST /v1/ec/held-documents/{id}/discard`."]
-    pub async fn ec_discard_held_document(
-        &self,
-        id: &str,
-        options: &IdempotencyOptions,
-    ) -> Result<Response<HeldDocument>> {
-        let url = self.url(&["v1", "ec", "held-documents", id, "discard"])?;
-        let req = self.http.request(Method::POST, url);
-        let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
-        } else {
-            req
-        };
         self.json(req).await
     }
 }
@@ -1830,8 +1796,13 @@ impl Fiscalbase {
 }
 impl Fiscalbase {
     #[doc = "Delete a draft. `DELETE /v1/ec/drafts/{id}`."]
-    pub async fn ec_delete_draft(&self, id: &str) -> Result<Response<()>> {
-        let url = self.url(&["v1", "ec", "drafts", id])?;
+    pub async fn ec_delete_draft(
+        &self,
+        id: &str,
+        options: &EcDeleteDraftOptions,
+    ) -> Result<Response<()>> {
+        let mut url = self.url(&["v1", "ec", "drafts", id])?;
+        crate::client::query(&mut url, options, &["expected_updated_at"])?;
         let req = self.http.request(Method::DELETE, url);
         self.empty(req).await
     }

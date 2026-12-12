@@ -335,7 +335,7 @@ def generate_operation(path, method, op):
     families = {"invoices", "credit-notes", "debit-notes", "delivery-notes", "withholdings", "purchase-settlements"}
     short = None
     if group in families:
-        short = next(v for v in ("create", "resubmit", "preview", "returnable") if v in method_name)
+        short = next((v for v in ("create", "resubmit", "preview", "returnable") if v in method_name), None)
     elif group == "quotes":
         short = "pdf" if "download" in method_name else method_name.split("_")[1]
     elif group == "documents":
