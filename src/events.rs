@@ -64,10 +64,6 @@ pub enum KnownEvent {
     InvoiceCollected(Box<Invoice>),
     #[serde(rename = "invoice.fell_overdue")]
     InvoiceFellOverdue(Box<Invoice>),
-    #[serde(rename = "held_document.issued")]
-    HeldDocumentIssued(Box<HeldDocument>),
-    #[serde(rename = "held_document.failed")]
-    HeldDocumentFailed(Box<HeldDocument>),
     #[serde(rename = "import.completed")]
     ImportCompleted(Box<Import>),
     #[serde(rename = "import.failed")]
@@ -142,8 +138,6 @@ pub const EVENT_TYPES: &[&str] = &[
     "invoice.withholding_removed",
     "invoice.collected",
     "invoice.fell_overdue",
-    "held_document.issued",
-    "held_document.failed",
     "import.completed",
     "import.failed",
     "received_document.created",
