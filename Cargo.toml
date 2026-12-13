@@ -1,6 +1,6 @@
 [package]
 name = "fiscalbase"
-version = "1.1.0"
+version = "1.2.0"
 edition = "2024"
 description = "Async Rust client for Fiscalbase's public electronic invoicing API in Ecuador"
 license = "Apache-2.0"

@@ -1736,6 +1736,59 @@ impl Fiscalbase {
     }
 }
 impl Fiscalbase {
+    #[doc = "Trigger an automatic SRI received-documents sync. `POST /v1/ec/sri-sync`."]
+    pub async fn ec_create_sri_sync(
+        &self,
+        body: Option<&CreateSriSync>,
+        options: &IdempotencyOptions,
+    ) -> Result<Response<SriSyncRun>> {
+        let url = self.url(&["v1", "ec", "sri-sync"])?;
+        let req = self.http.request(Method::POST, url);
+        let req = if let Some(body) = body {
+            req.json(body)
+        } else {
+            req
+        };
+        let req = if let Some(value) = &options.idempotency_key {
+            req.header("idempotency-key", crate::client::key_header(value)?)
+        } else {
+            req
+        };
+        self.json(req).await
+    }
+}
+impl Fiscalbase {
+    #[doc = "List SRI received-document sync runs. `GET /v1/ec/sri-sync`."]
+    pub async fn ec_list_sri_sync_runs(
+        &self,
+        options: &EcListDocumentTimelineOptions,
+    ) -> Result<Response<SriSyncRunList>> {
+        let mut url = self.url(&["v1", "ec", "sri-sync"])?;
+        crate::client::query(
+            &mut url,
+            options,
+            &[
+                "limit",
+                "cursor",
+                "created_at[gte]",
+                "created_at[lte]",
+                "updated_at[gte]",
+                "updated_at[lte]",
+            ],
+        )?;
+        let req = self.http.request(Method::GET, url);
+        self.json(req).await
+    }
+}
+impl Fiscalbase {
+    #[doc = "Get one SRI sync run. `GET /v1/ec/sri-sync/{id}`."]
+    pub async fn ec_get_sri_sync_run(&self, id: &str) -> Result<Response<SriSyncRun>> {
+        let url = self.url(&["v1", "ec", "sri-sync", id])?;
+        let req = self.http.request(Method::GET, url);
+        self.json(req).await
+    }
+}
+impl Fiscalbase {
     #[doc = "Save a draft. `POST /v1/ec/drafts`."]
     pub async fn ec_create_draft(
         &self,
