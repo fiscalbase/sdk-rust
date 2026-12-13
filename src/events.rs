@@ -72,6 +72,12 @@ pub enum KnownEvent {
     ReceivedDocumentCreated(Box<ReceivedDocument>),
     #[serde(rename = "received_document.updated")]
     ReceivedDocumentUpdated(Box<ReceivedDocumentUpdatedData>),
+    #[serde(rename = "sri_sync.completed")]
+    SriSyncCompleted(Box<SriSyncRun>),
+    #[serde(rename = "sri_sync.failed")]
+    SriSyncFailed(Box<SriSyncRun>),
+    #[serde(rename = "sri_sync.needs_verification")]
+    SriSyncNeedsVerification(Box<SriSyncRun>),
     #[serde(rename = "series.created")]
     SeriesCreated(Box<Series>),
     #[serde(rename = "series.gap_detected")]
@@ -142,6 +148,9 @@ pub const EVENT_TYPES: &[&str] = &[
     "import.failed",
     "received_document.created",
     "received_document.updated",
+    "sri_sync.completed",
+    "sri_sync.failed",
+    "sri_sync.needs_verification",
     "series.created",
     "series.gap_detected",
     "series.duplicate_detected",

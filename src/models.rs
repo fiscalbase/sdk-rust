@@ -1533,6 +1533,51 @@ pub struct ReceivedDocumentUpdatedData {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SriSyncRunTriggeredBy {
+    pub r#type: String,
+    #[serde(deserialize_with = "required_nullable")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SriSyncRun {
+    pub object: String,
+    pub id: String,
+    pub business_id: String,
+    pub environment: String,
+    pub from: String,
+    pub to: String,
+    pub status: String,
+    #[serde(deserialize_with = "required_nullable")]
+    pub counts: Option<SriSyncCounts>,
+    pub progress: SriSyncProgress,
+    pub triggered_by: SriSyncRunTriggeredBy,
+    #[serde(deserialize_with = "required_nullable")]
+    pub started_at: Option<String>,
+    #[serde(deserialize_with = "required_nullable")]
+    pub finished_at: Option<String>,
+    pub created_at: String,
+    pub updated_at: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SriSyncCounts {
+    pub found: i64,
+    pub stored: i64,
+    pub duplicates: i64,
+    pub skipped: i64,
+    pub failed: i64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SriSyncProgress {
+    pub completed_months: i64,
+    pub total_months: i64,
+    #[serde(deserialize_with = "required_nullable")]
+    pub received_through: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SeriesGaps {
     pub count: i64,
     #[serde(deserialize_with = "required_nullable")]
@@ -7036,6 +7081,12 @@ pub enum CreateWebhookEndpointEventsItem {
     ReceivedDocumentCreated,
     #[serde(rename = "received_document.updated")]
     ReceivedDocumentUpdated,
+    #[serde(rename = "sri_sync.completed")]
+    SriSyncCompleted,
+    #[serde(rename = "sri_sync.failed")]
+    SriSyncFailed,
+    #[serde(rename = "sri_sync.needs_verification")]
+    SriSyncNeedsVerification,
     #[serde(rename = "series.created")]
     SeriesCreated,
     #[serde(rename = "series.gap_detected")]
@@ -7532,6 +7583,39 @@ pub struct ImportItem {
     pub received_document: Option<ImportItemReceivedDocument>,
     pub created_at: String,
     pub updated_at: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(deny_unknown_fields)]
+pub struct CreateSriSync {
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "present"
+    )]
+    pub from: Option<String>,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "present"
+    )]
+    pub to: Option<String>,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "present"
+    )]
+    pub force: Option<bool>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SriSyncRunList {
+    pub object: String,
+    pub data: Vec<SriSyncRun>,
+    #[serde(deserialize_with = "required_nullable")]
+    pub next_cursor: Option<String>,
+    #[serde(deserialize_with = "required_nullable")]
+    pub prev_cursor: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
