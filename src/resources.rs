@@ -60,10 +60,6 @@ impl Invoices<'_> {
     ) -> Result<Response<Invoice>> {
         self.0.ec_resubmit_invoice(id, body, idempotency_key).await
     }
-    #[doc = "What can still be returned of an invoice. `GET /v1/ec/invoices/{id}/returnable`."]
-    pub async fn returnable(&self, id: &str) -> Result<Response<Returnable>> {
-        self.0.ec_get_invoice_returnable(id).await
-    }
 }
 pub struct CreditNotes<'a>(pub(crate) &'a Fiscalbase);
 impl Fiscalbase {
@@ -322,14 +318,6 @@ impl Quotes<'_> {
     #[doc = "Mark a quote as accepted. `POST /v1/ec/quotes/{id}/accept`."]
     pub async fn accept(&self, id: &str, options: &IdempotencyOptions) -> Result<Response<Quote>> {
         self.0.ec_accept_quote(id, options).await
-    }
-    #[doc = "Duplicate a quote. `POST /v1/ec/quotes/{id}/duplicate`."]
-    pub async fn duplicate(
-        &self,
-        id: &str,
-        options: &IdempotencyOptions,
-    ) -> Result<Response<Quote>> {
-        self.0.ec_duplicate_quote(id, options).await
     }
     #[doc = "Issue the factura a quote becomes. `POST /v1/ec/quotes/{id}/convert`."]
     pub async fn convert(
