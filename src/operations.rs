@@ -84,7 +84,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -101,7 +101,7 @@ impl Fiscalbase {
         let url = self.url(&["v1", "ec", "documents", id, "renumber"])?;
         let req = self.http.request(Method::POST, url);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
         self.json(req).await
@@ -117,7 +117,7 @@ impl Fiscalbase {
         let url = self.url(&["v1", "ec", "documents", id, "refresh-status"])?;
         let req = self.http.request(Method::POST, url);
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -140,7 +140,7 @@ impl Fiscalbase {
             req
         };
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -193,19 +193,9 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
-        let req = if let Some(value) = &options.fiscalbase_draft {
-            req.header("fiscalbase-draft", crate::client::key_header(value)?)
-        } else {
-            req
-        };
-        let req = if let Some(value) = &options.fiscalbase_cash_shift {
-            req.header("fiscalbase-cash-shift", crate::client::key_header(value)?)
-        } else {
-            req
-        };
         let req = if let Some(value) = &options.fiscalbase_emission_point {
             req.header(
                 "Fiscalbase-Emission-Point",
@@ -250,7 +240,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
         self.json(req).await
@@ -269,19 +259,9 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
-        let req = if let Some(value) = &options.fiscalbase_draft {
-            req.header("fiscalbase-draft", crate::client::key_header(value)?)
-        } else {
-            req
-        };
-        let req = if let Some(value) = &options.fiscalbase_cash_shift {
-            req.header("fiscalbase-cash-shift", crate::client::key_header(value)?)
-        } else {
-            req
-        };
         let req = if let Some(value) = &options.fiscalbase_emission_point {
             req.header(
                 "Fiscalbase-Emission-Point",
@@ -326,7 +306,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
         self.json(req).await
@@ -345,19 +325,9 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
-        let req = if let Some(value) = &options.fiscalbase_draft {
-            req.header("fiscalbase-draft", crate::client::key_header(value)?)
-        } else {
-            req
-        };
-        let req = if let Some(value) = &options.fiscalbase_cash_shift {
-            req.header("fiscalbase-cash-shift", crate::client::key_header(value)?)
-        } else {
-            req
-        };
         let req = if let Some(value) = &options.fiscalbase_emission_point {
             req.header(
                 "Fiscalbase-Emission-Point",
@@ -402,7 +372,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
         self.json(req).await
@@ -421,19 +391,9 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
-        let req = if let Some(value) = &options.fiscalbase_draft {
-            req.header("fiscalbase-draft", crate::client::key_header(value)?)
-        } else {
-            req
-        };
-        let req = if let Some(value) = &options.fiscalbase_cash_shift {
-            req.header("fiscalbase-cash-shift", crate::client::key_header(value)?)
-        } else {
-            req
-        };
         let req = if let Some(value) = &options.fiscalbase_emission_point {
             req.header(
                 "Fiscalbase-Emission-Point",
@@ -478,7 +438,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
         self.json(req).await
@@ -497,19 +457,9 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
-        let req = if let Some(value) = &options.fiscalbase_draft {
-            req.header("fiscalbase-draft", crate::client::key_header(value)?)
-        } else {
-            req
-        };
-        let req = if let Some(value) = &options.fiscalbase_cash_shift {
-            req.header("fiscalbase-cash-shift", crate::client::key_header(value)?)
-        } else {
-            req
-        };
         let req = if let Some(value) = &options.fiscalbase_emission_point {
             req.header(
                 "Fiscalbase-Emission-Point",
@@ -554,7 +504,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
         self.json(req).await
@@ -573,19 +523,9 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
-        let req = if let Some(value) = &options.fiscalbase_draft {
-            req.header("fiscalbase-draft", crate::client::key_header(value)?)
-        } else {
-            req
-        };
-        let req = if let Some(value) = &options.fiscalbase_cash_shift {
-            req.header("fiscalbase-cash-shift", crate::client::key_header(value)?)
-        } else {
-            req
-        };
         let req = if let Some(value) = &options.fiscalbase_emission_point {
             req.header(
                 "Fiscalbase-Emission-Point",
@@ -630,17 +570,9 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
-        self.json(req).await
-    }
-}
-impl Fiscalbase {
-    #[doc = "What can still be returned of an invoice. `GET /v1/ec/invoices/{id}/returnable`."]
-    pub async fn ec_get_invoice_returnable(&self, id: &str) -> Result<Response<Returnable>> {
-        let url = self.url(&["v1", "ec", "invoices", id, "returnable"])?;
-        let req = self.http.request(Method::GET, url);
         self.json(req).await
     }
 }
@@ -689,7 +621,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -731,10 +663,8 @@ impl Fiscalbase {
                 "limit",
                 "cursor",
                 "q",
-                "category_id",
                 "barcode",
                 "favorite",
-                "fallback",
                 "archived",
                 "created_at[gte]",
                 "created_at[lte]",
@@ -757,7 +687,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -783,76 +713,6 @@ impl Fiscalbase {
         let req = self.http.request(Method::PATCH, url);
         let req = req.json(body);
         self.json(req).await
-    }
-}
-impl Fiscalbase {
-    #[doc = "List the product categories. `GET /v1/ec/product-categories`."]
-    pub async fn ec_list_product_categories(
-        &self,
-        options: &EcListDocumentTimelineOptions,
-    ) -> Result<Response<ProductCategoryList>> {
-        let mut url = self.url(&["v1", "ec", "product-categories"])?;
-        crate::client::query(
-            &mut url,
-            options,
-            &[
-                "limit",
-                "cursor",
-                "created_at[gte]",
-                "created_at[lte]",
-                "updated_at[gte]",
-                "updated_at[lte]",
-            ],
-        )?;
-        let req = self.http.request(Method::GET, url);
-        self.json(req).await
-    }
-}
-impl Fiscalbase {
-    #[doc = "Add a product category. `POST /v1/ec/product-categories`."]
-    pub async fn ec_create_product_category(
-        &self,
-        body: &CreateProductCategory,
-        options: &IdempotencyOptions,
-    ) -> Result<Response<ProductCategory>> {
-        let url = self.url(&["v1", "ec", "product-categories"])?;
-        let req = self.http.request(Method::POST, url);
-        let req = req.json(body);
-        let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
-        } else {
-            req
-        };
-        self.json(req).await
-    }
-}
-impl Fiscalbase {
-    #[doc = "Retrieve a product category. `GET /v1/ec/product-categories/{id}`."]
-    pub async fn ec_get_product_category(&self, id: &str) -> Result<Response<ProductCategory>> {
-        let url = self.url(&["v1", "ec", "product-categories", id])?;
-        let req = self.http.request(Method::GET, url);
-        self.json(req).await
-    }
-}
-impl Fiscalbase {
-    #[doc = "Change a product category. `PATCH /v1/ec/product-categories/{id}`."]
-    pub async fn ec_update_product_category(
-        &self,
-        id: &str,
-        body: &UpdateProductCategory,
-    ) -> Result<Response<ProductCategory>> {
-        let url = self.url(&["v1", "ec", "product-categories", id])?;
-        let req = self.http.request(Method::PATCH, url);
-        let req = req.json(body);
-        self.json(req).await
-    }
-}
-impl Fiscalbase {
-    #[doc = "Delete a product category. `DELETE /v1/ec/product-categories/{id}`."]
-    pub async fn ec_delete_product_category(&self, id: &str) -> Result<Response<()>> {
-        let url = self.url(&["v1", "ec", "product-categories", id])?;
-        let req = self.http.request(Method::DELETE, url);
-        self.empty(req).await
     }
 }
 impl Fiscalbase {
@@ -918,7 +778,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
         self.json(req).await
@@ -949,7 +809,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
         self.json(req).await
@@ -967,7 +827,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
         self.json(req).await
@@ -1059,7 +919,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -1106,7 +966,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -1175,16 +1035,11 @@ impl Fiscalbase {
     }
 }
 impl Fiscalbase {
-    #[doc = "Set a purchase settlement's tax support. `PUT /v1/ec/purchase-settlements/{id}/tax-support`."]
-    pub async fn ec_set_settlement_tax_support(
-        &self,
-        id: &str,
-        body: &EcSetSettlementTaxSupportBody,
-    ) -> Result<Response<()>> {
-        let url = self.url(&["v1", "ec", "purchase-settlements", id, "tax-support"])?;
-        let req = self.http.request(Method::PUT, url);
-        let req = req.json(body);
-        self.empty(req).await
+    #[doc = "Download a received document's RIDE PDF. `GET /v1/ec/received-documents/{id}/pdf`."]
+    pub async fn ec_download_received_document_pdf(&self, id: &str) -> Result<Response<Vec<u8>>> {
+        let url = self.url(&["v1", "ec", "received-documents", id, "pdf"])?;
+        let req = self.http.request(Method::GET, url);
+        self.bytes(req).await
     }
 }
 impl Fiscalbase {
@@ -1309,7 +1164,7 @@ impl Fiscalbase {
         ])?;
         let req = self.http.request(Method::POST, url);
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -1327,7 +1182,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -1402,7 +1257,7 @@ impl Fiscalbase {
             req
         };
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -1421,7 +1276,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -1438,7 +1293,7 @@ impl Fiscalbase {
         crate::client::query(&mut url, options, &["cursor", "types"])?;
         let req = self.http.request(Method::GET, url);
         let req = if let Some(value) = &options.last_event_id {
-            req.header("last-event-id", crate::client::key_header(value)?)
+            req.header("Last-Event-ID", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -1458,27 +1313,6 @@ impl Fiscalbase {
     pub async fn get_usage(&self) -> Result<Response<Usage>> {
         let url = self.url(&["v1", "usage"])?;
         let req = self.http.request(Method::GET, url);
-        self.json(req).await
-    }
-}
-impl Fiscalbase {
-    #[doc = "Get a business. `GET /v1/ec/businesses/{id}`."]
-    pub async fn ec_get_business(&self, id: &str) -> Result<Response<Business>> {
-        let url = self.url(&["v1", "ec", "businesses", id])?;
-        let req = self.http.request(Method::GET, url);
-        self.json(req).await
-    }
-}
-impl Fiscalbase {
-    #[doc = "Update a business. `PATCH /v1/ec/businesses/{id}`."]
-    pub async fn ec_update_business(
-        &self,
-        id: &str,
-        body: &UpdateBusiness,
-    ) -> Result<Response<Business>> {
-        let url = self.url(&["v1", "ec", "businesses", id])?;
-        let req = self.http.request(Method::PATCH, url);
-        let req = req.json(body);
         self.json(req).await
     }
 }
@@ -1521,7 +1355,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -1653,7 +1487,7 @@ impl Fiscalbase {
             req
         };
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -1728,7 +1562,7 @@ impl Fiscalbase {
         let url = self.url(&["v1", "ec", "imports", id, "cancel"])?;
         let req = self.http.request(Method::POST, url);
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -1736,13 +1570,13 @@ impl Fiscalbase {
     }
 }
 impl Fiscalbase {
-    #[doc = "Trigger an automatic SRI received-documents sync. `POST /v1/ec/sri-sync`."]
+    #[doc = "Trigger an automatic SRI received-documents sync. `POST /v1/ec/sri/sync-runs`."]
     pub async fn ec_create_sri_sync(
         &self,
         body: Option<&CreateSriSync>,
         options: &IdempotencyOptions,
     ) -> Result<Response<SriSyncRun>> {
-        let url = self.url(&["v1", "ec", "sri-sync"])?;
+        let url = self.url(&["v1", "ec", "sri", "sync-runs"])?;
         let req = self.http.request(Method::POST, url);
         let req = if let Some(body) = body {
             req.json(body)
@@ -1750,7 +1584,7 @@ impl Fiscalbase {
             req
         };
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -1758,12 +1592,12 @@ impl Fiscalbase {
     }
 }
 impl Fiscalbase {
-    #[doc = "List SRI received-document sync runs. `GET /v1/ec/sri-sync`."]
+    #[doc = "List SRI received-document sync runs. `GET /v1/ec/sri/sync-runs`."]
     pub async fn ec_list_sri_sync_runs(
         &self,
         options: &EcListDocumentTimelineOptions,
     ) -> Result<Response<SriSyncRunList>> {
-        let mut url = self.url(&["v1", "ec", "sri-sync"])?;
+        let mut url = self.url(&["v1", "ec", "sri", "sync-runs"])?;
         crate::client::query(
             &mut url,
             options,
@@ -1781,9 +1615,9 @@ impl Fiscalbase {
     }
 }
 impl Fiscalbase {
-    #[doc = "Get one SRI sync run. `GET /v1/ec/sri-sync/{id}`."]
+    #[doc = "Get one SRI sync run. `GET /v1/ec/sri/sync-runs/{id}`."]
     pub async fn ec_get_sri_sync_run(&self, id: &str) -> Result<Response<SriSyncRun>> {
-        let url = self.url(&["v1", "ec", "sri-sync", id])?;
+        let url = self.url(&["v1", "ec", "sri", "sync-runs", id])?;
         let req = self.http.request(Method::GET, url);
         self.json(req).await
     }
@@ -1799,7 +1633,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -1866,20 +1700,15 @@ impl Fiscalbase {
         &self,
         id: &str,
         idempotency_key: &str,
-        options: &EcIssueDraftOptions,
+        options: &IssueOptions,
     ) -> Result<Response<DocumentListDataItem>> {
         let mut url = self.url(&["v1", "ec", "drafts", id, "issue"])?;
         crate::client::query(&mut url, options, &["preview_id"])?;
         let req = self.http.request(Method::POST, url);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
-        let req = if let Some(value) = &options.fiscalbase_cash_shift {
-            req.header("fiscalbase-cash-shift", crate::client::key_header(value)?)
-        } else {
-            req
-        };
         let req = if let Some(value) = &options.fiscalbase_emission_point {
             req.header(
                 "Fiscalbase-Emission-Point",
@@ -1902,7 +1731,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -1970,7 +1799,7 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -1987,24 +1816,7 @@ impl Fiscalbase {
         let url = self.url(&["v1", "ec", "quotes", id, "accept"])?;
         let req = self.http.request(Method::POST, url);
         let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
-        } else {
-            req
-        };
-        self.json(req).await
-    }
-}
-impl Fiscalbase {
-    #[doc = "Duplicate a quote. `POST /v1/ec/quotes/{id}/duplicate`."]
-    pub async fn ec_duplicate_quote(
-        &self,
-        id: &str,
-        options: &IdempotencyOptions,
-    ) -> Result<Response<Quote>> {
-        let url = self.url(&["v1", "ec", "quotes", id, "duplicate"])?;
-        let req = self.http.request(Method::POST, url);
-        let req = if let Some(value) = &options.idempotency_key {
-            req.header("idempotency-key", crate::client::key_header(value)?)
+            req.header("Idempotency-Key", crate::client::key_header(value)?)
         } else {
             req
         };
@@ -2024,14 +1836,9 @@ impl Fiscalbase {
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
         let req = req.header(
-            "idempotency-key",
+            "Idempotency-Key",
             crate::client::key_header(idempotency_key)?,
         );
-        let req = if let Some(value) = &options.fiscalbase_cash_shift {
-            req.header("fiscalbase-cash-shift", crate::client::key_header(value)?)
-        } else {
-            req
-        };
         let req = if let Some(value) = &options.fiscalbase_emission_point {
             req.header(
                 "Fiscalbase-Emission-Point",

@@ -84,16 +84,15 @@ Espera el evento firmado `invoice.authorized` antes de entregar el comprobante. 
 | Verificar negocio y ambiente de la clave | `api.account().me()` |
 | Consultar el comprobante | `api.documents().get(id)` |
 | Obtener XML autorizado como `String` o PDF como `Vec<u8>` | `api.documents().xml(id)` / `api.documents().pdf(id)` |
-| Consultar las cantidades que aún puedes devolver | `api.invoices().returnable(id)` |
 | Corregir y reenviar una factura devuelta | `api.invoices().resubmit(id, &correccion, clave)` |
 
-Si el archivo responde `409 file_not_ready`, vuelve a pedir **el archivo** con el mismo ID. Para devolver parte de una venta, consulta `returnable` y prepara la nota con `modified_document.document_id`, `reason` y las cantidades que acreditas por línea. Una nota de crédito no devuelve dinero por sí sola.
+Si el archivo responde `409 file_not_ready`, vuelve a pedir **el archivo** con el mismo ID. Para acreditar una venta con una nota de crédito, envía `modified_document.document_id`, `reason` y las líneas que acreditas en `api.credit_notes().create(...)`. Una nota de crédito no devuelve dinero por sí sola.
 
 `invoices()`, `credit_notes()`, `debit_notes()`, `withholdings()`, `delivery_notes()` y `purchase_settlements()` ofrecen `preview`, `create` y `resubmit`, cada uno con el tipo de entrada y de respuesta del comprobante.
 
 ### Convierte una proforma en factura
 
-`api.quotes()` reúne `create`, `list`, `get`, `update`, `delete`, `send`, `accept`, `duplicate`, `pdf` y `convert`. La proforma se puede enviar y aceptar sin emitir un comprobante. **`convert` sí emite una factura**:
+`api.quotes()` reúne `create`, `list`, `get`, `update`, `delete`, `send`, `accept`, `pdf` y `convert`. La proforma se puede enviar y aceptar sin emitir un comprobante. **`convert` sí emite una factura**:
 
 ```rust
 use fiscalbase::{Fiscalbase, Result, models::Invoice};

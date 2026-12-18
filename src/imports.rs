@@ -21,7 +21,7 @@ impl Fiscalbase {
             .post(self.url(&["v1", "ec", "imports"])?)
             .multipart(form);
         if let Some(key) = &options.idempotency_key {
-            request = request.header("idempotency-key", key_header(key)?);
+            request = request.header("Idempotency-Key", key_header(key)?);
         }
         self.json(request).await
     }

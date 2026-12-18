@@ -297,10 +297,16 @@ def generate_operation(path, method, op):
                 arg = "&crate::client::wire_string(value)?" if "enum" in p["schema"] else "value"
                 headers.append(f"let req = if let Some(value) = {expr} {{ req.header({quoted(wire)}, crate::client::key_header({arg})?) }} else {{ req }};")
     if opt:
-        option_name = {"EcCreateInvoice": "IssueOptions", "EcPreviewInvoice": "PreviewOptions",
-                       "EcAnnulDocument": "IdempotencyOptions", "EcListDocuments": "DocumentFilters",
-                       "EcListQuotes": "QuoteFilters", "EcConvertQuote": "ConvertOptions"}.get(name, name + "Options")
+        named_options = {"EcCreateInvoice": "IssueOptions", "EcPreviewInvoice": "PreviewOptions",
+                         "EcAnnulDocument": "IdempotencyOptions", "EcListDocuments": "DocumentFilters",
+                         "EcListQuotes": "QuoteFilters", "EcConvertQuote": "ConvertOptions"}
+        option_name = named_options.get(name, name + "Options")
         t = rust_type({"type": "object", "properties": opt}, option_name, True)
+        if name in named_options and t != option_name:
+            if option_name not in reserved:
+                reserved.add(option_name)
+                models.append(f"pub type {option_name} = {t};")
+            t = option_name
         args.append(("options", f"&{t}"))
         if query:
             keys = ", ".join(map(quoted, query))
@@ -335,7 +341,7 @@ def generate_operation(path, method, op):
     families = {"invoices", "credit-notes", "debit-notes", "delivery-notes", "withholdings", "purchase-settlements"}
     short = None
     if group in families:
-        short = next((v for v in ("create", "resubmit", "preview", "returnable") if v in method_name), None)
+        short = next((v for v in ("create", "resubmit", "preview") if v in method_name), None)
     elif group == "quotes":
         short = "pdf" if "download" in method_name else method_name.split("_")[1]
     elif group == "documents":

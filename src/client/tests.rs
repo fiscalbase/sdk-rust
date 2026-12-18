@@ -135,7 +135,6 @@ async fn conversion_preserves_body_headers_and_retries_only_in_progress() {
             "saved",
             &ConvertOptions {
                 fiscalbase_emission_point: Some("point".into()),
-                ..Default::default()
             },
         )
         .await
@@ -167,7 +166,6 @@ async fn quote_lifecycle() {
         ("PATCH", "/doc", 200),
         ("POST", "/doc/send", 202),
         ("POST", "/doc/accept", 200),
-        ("POST", "/doc/duplicate", 201),
     ] {
         Mock::given(method(verb))
             .and(path(format!("{route}{suffix}")))
@@ -201,7 +199,6 @@ async fn quote_lifecycle() {
         .await
         .unwrap();
     quotes.accept("doc", &Default::default()).await.unwrap();
-    quotes.duplicate("doc", &Default::default()).await.unwrap();
     Mock::given(method("DELETE"))
         .and(path("/v1/ec/quotes/doc"))
         .respond_with(ResponseTemplate::new(204))
@@ -421,10 +418,37 @@ fn routes_and_origins_are_unambiguous() {
 }
 
 #[tokio::test]
-async fn reads_me_returnable_and_streams_event_bytes() {
+async fn reads_me_and_streams_event_bytes() {
     let (server, api) = setup().await;
-    let business = &SPEC["paths"]["/v1/ec/businesses/{id}"]["get"]["responses"]["200"]["content"]["application/json"]
-        ["example"];
+    let business = json!({
+        "id": "0192f3a0-0001-7000-8000-000000000001",
+        "object": "business",
+        "kind": "sandbox",
+        "country": "ec",
+        "ruc": "1790012345001",
+        "legal_name": "Demo S.A.",
+        "trade_name": null,
+        "head_office_address": "Av. Amazonas N12-34",
+        "head_office_phone": null,
+        "head_office_email": null,
+        "reply_to_email": null,
+        "footer_legend": null,
+        "keeps_accounting": true,
+        "regime": "general",
+        "special_taxpayer_resolution": null,
+        "withholding_agent_resolution": null,
+        "large_taxpayer_resolution": null,
+        "registry_status": "verified",
+        "registry_issue": null,
+        "certificate": null,
+        "issuing": {"allowed": true, "lock": null, "ready": true, "missing": []},
+        "portal_url": "https://portal-sandbox.fiscalbase.io/0192f3a0-0001-7000-8000-000000000001",
+        "stock_policy": null,
+        "point_of_sale": true,
+        "logo": null,
+        "created_at": "2026-09-24T10:00:00Z",
+        "updated_at": "2026-09-24T10:00:00Z"
+    });
     Mock::given(path("/v1/me"))
         .respond_with(ResponseTemplate::new(200).set_body_json(json!({
             "object":"me", "environment":"sandbox", "organization":{"id":"org","name":"Demo"},
@@ -437,26 +461,20 @@ async fn reads_me_returnable_and_streams_event_bytes() {
         api.account().me().await.unwrap().data.environment,
         "sandbox"
     );
-    Mock::given(path("/v1/ec/invoices/doc/returnable")).respond_with(ResponseTemplate::new(200)
-        .set_body_json(json!({"object":"returnable","invoice_id":"doc","currency":"USD","credit_balance":"5.00","lines":[]})))
-        .mount(&server).await;
-    assert_eq!(
-        api.invoices()
-            .returnable("doc")
-            .await
-            .unwrap()
-            .data
-            .credit_balance
-            .as_deref(),
-        Some("5.00")
-    );
     Mock::given(path("/v1/events"))
+        .and(header("last-event-id", "evt_1"))
         .respond_with(
             ResponseTemplate::new(200).set_body_raw(": heartbeat\n\n", "text/event-stream"),
         )
         .mount(&server)
         .await;
-    let events = api.stream_events(&Default::default()).await.unwrap();
+    let events = api
+        .stream_events(&StreamEventsOptions {
+            last_event_id: Some("evt_1".into()),
+            ..Default::default()
+        })
+        .await
+        .unwrap();
     assert_eq!(
         events.data.bytes().await.unwrap().as_ref(),
         b": heartbeat\n\n"
@@ -558,7 +576,6 @@ async fn disconnected_keyed_issue_replays_identical_wire_request() {
             &IssueOptions {
                 preview_id: Some("preview".into()),
                 fiscalbase_emission_point: Some("point".into()),
-                ..Default::default()
             },
         )
         .await
