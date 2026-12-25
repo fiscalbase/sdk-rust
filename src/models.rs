@@ -5617,8 +5617,6 @@ pub struct Product {
     pub environment: String,
     pub description: String,
     #[serde(deserialize_with = "required_nullable")]
-    pub price_with_iva: Option<String>,
-    #[serde(deserialize_with = "required_nullable")]
     pub unit_price: Option<String>,
     pub currency: String,
     pub tourism_service: bool,
@@ -5665,7 +5663,7 @@ pub struct CreateProduct {
         default,
         deserialize_with = "present"
     )]
-    pub price_with_iva: Option<String>,
+    pub unit_price: Option<String>,
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -5732,7 +5730,7 @@ impl CreateProduct {
     pub fn new(description: impl Into<String>, taxes: Vec<LineTax>) -> Self {
         Self {
             description: description.into(),
-            price_with_iva: None,
+            unit_price: None,
             sold_by: None,
             barcode: None,
             code: None,
@@ -5762,7 +5760,7 @@ pub struct UpdateProduct {
         default,
         deserialize_with = "present_nullable"
     )]
-    pub price_with_iva: Option<Option<String>>,
+    pub unit_price: Option<Option<String>>,
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
