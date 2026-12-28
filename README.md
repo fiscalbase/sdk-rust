@@ -15,7 +15,9 @@ Desde tu aplicación, añade el SDK desde crates.io y activa Tokio para los ejem
 ```sh
 cargo add fiscalbase
 cargo add tokio --features macros,rt-multi-thread
-``` Guarda la clave en la variable de entorno `FISCALBASE_API_KEY` del servidor. Usa una clave de [Sandbox](https://sandbox.fiscalbase.io/sign-up) para probar sin emitir comprobantes con validez tributaria.
+```
+
+Guarda la clave en la variable de entorno `FISCALBASE_API_KEY` del servidor. Usa una clave de [Sandbox](https://sandbox.fiscalbase.io/sign-up) para probar sin emitir comprobantes con validez tributaria.
 
 ## Consulta un contribuyente
 
