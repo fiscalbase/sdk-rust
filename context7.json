@@ -1,5 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/fiscalbase/sdk-rust",
+  "public_key": "pk_Eqq4g78dntheVDgupDXaY",
   "projectTitle": "Fiscalbase Rust SDK",
   "description": "Official async Rust SDK (Tokio + reqwest) for Fiscalbase: Ecuador SRI electronic invoicing across all six document families, RUC/cédula lookup, XML/PDF downloads, and Standard Webhooks verification.",
   "branch": "main",
