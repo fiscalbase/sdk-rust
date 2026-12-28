@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Fiscalbase Rust SDK",
+  "description": "Official async Rust SDK (Tokio + reqwest) for Fiscalbase: Ecuador SRI electronic invoicing across all six document families, RUC/cédula lookup, XML/PDF downloads, and Standard Webhooks verification.",
+  "branch": "main",
+  "excludeFolders": ["tests", "scripts"],
+  "excludeFiles": ["LICENSE", "Cargo.lock"],
+  "rules": [
+    "Keep FISCALBASE_API_KEY on the server only; fb_sandbox_ routes to api-sandbox.fiscalbase.io and fb_live_ routes to api.fiscalbase.io.",
+    "Pass monetary amounts, quantities, and unit prices as decimal strings, and pass a stable idempotency key per order.",
+    "Dropping a future cancels waiting and retries locally; it does not void an invoice already accepted by the server.",
+    "Wait for a verified invoice.authorized webhook (fiscalbase::webhooks::verify_webhook on raw body bytes) before delivering XML or PDF files.",
+    "Full API reference, OpenAPI 3.1 spec, and remote MCP server (https://mcp.fiscalbase.io/mcp) live at https://docs.fiscalbase.io/reference."
+  ]
+}
