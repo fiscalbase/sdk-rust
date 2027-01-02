@@ -42,7 +42,7 @@ impl Fiscalbase {
 }
 impl Fiscalbase {
     #[doc = "Retrieve a document of any type. `GET /v1/ec/documents/{id}`."]
-    pub async fn ec_get_document(&self, id: &str) -> Result<Response<DocumentListDataItem>> {
+    pub async fn ec_get_document(&self, id: &str) -> Result<Response<Document>> {
         let url = self.url(&["v1", "ec", "documents", id])?;
         let req = self.http.request(Method::GET, url);
         self.json(req).await
@@ -79,7 +79,7 @@ impl Fiscalbase {
         id: &str,
         body: &Annulment,
         options: &IdempotencyOptions,
-    ) -> Result<Response<DocumentListDataItem>> {
+    ) -> Result<Response<Document>> {
         let url = self.url(&["v1", "ec", "documents", id, "annul"])?;
         let req = self.http.request(Method::POST, url);
         let req = req.json(body);
@@ -97,7 +97,7 @@ impl Fiscalbase {
         &self,
         id: &str,
         idempotency_key: &str,
-    ) -> Result<Response<DocumentListDataItem>> {
+    ) -> Result<Response<Document>> {
         let url = self.url(&["v1", "ec", "documents", id, "renumber"])?;
         let req = self.http.request(Method::POST, url);
         let req = req.header(
@@ -113,7 +113,7 @@ impl Fiscalbase {
         &self,
         id: &str,
         options: &IdempotencyOptions,
-    ) -> Result<Response<DocumentListDataItem>> {
+    ) -> Result<Response<Document>> {
         let url = self.url(&["v1", "ec", "documents", id, "refresh-status"])?;
         let req = self.http.request(Method::POST, url);
         let req = if let Some(value) = &options.idempotency_key {
@@ -663,6 +663,7 @@ impl Fiscalbase {
                 "limit",
                 "cursor",
                 "q",
+                "code",
                 "barcode",
                 "favorite",
                 "archived",
@@ -1044,16 +1045,26 @@ impl Fiscalbase {
 }
 impl Fiscalbase {
     #[doc = "Preview an ATS. `GET /v1/ec/ats/{period}`."]
-    pub async fn ec_get_ats(&self, period: &str) -> Result<Response<Ats>> {
-        let url = self.url(&["v1", "ec", "ats", period])?;
+    pub async fn ec_get_ats(
+        &self,
+        period: &str,
+        options: &EcGetAtsOptions,
+    ) -> Result<Response<Ats>> {
+        let mut url = self.url(&["v1", "ec", "ats", period])?;
+        crate::client::query(&mut url, options, &["frequency"])?;
         let req = self.http.request(Method::GET, url);
         self.json(req).await
     }
 }
 impl Fiscalbase {
     #[doc = "Download an ATS. `GET /v1/ec/ats/{period}/file`."]
-    pub async fn ec_download_ats(&self, period: &str) -> Result<Response<Vec<u8>>> {
-        let url = self.url(&["v1", "ec", "ats", period, "file"])?;
+    pub async fn ec_download_ats(
+        &self,
+        period: &str,
+        options: &EcGetAtsOptions,
+    ) -> Result<Response<Vec<u8>>> {
+        let mut url = self.url(&["v1", "ec", "ats", period, "file"])?;
+        crate::client::query(&mut url, options, &["frequency"])?;
         let req = self.http.request(Method::GET, url);
         self.bytes(req).await
     }
@@ -1104,6 +1115,36 @@ impl Fiscalbase {
     pub async fn get_me(&self) -> Result<Response<Me>> {
         let url = self.url(&["v1", "me"])?;
         let req = self.http.request(Method::GET, url);
+        self.json(req).await
+    }
+}
+impl Fiscalbase {
+    #[doc = "Provision an autonomous Sandbox account. `POST /v1/sandboxes`."]
+    pub async fn create_sandbox(
+        &self,
+        body: &CreateSandbox,
+        idempotency_key: &str,
+    ) -> Result<Response<Sandbox>> {
+        let url = self.url(&["v1", "sandboxes"])?;
+        let req = self.http.request(Method::POST, url);
+        let req = req.json(body);
+        let req = req.header(
+            "Idempotency-Key",
+            crate::client::key_header(idempotency_key)?,
+        );
+        self.json(req).await
+    }
+}
+impl Fiscalbase {
+    #[doc = "Claim a Sandbox with the emailed code. `POST /v1/sandboxes/{id}/claim`."]
+    pub async fn claim_sandbox(
+        &self,
+        id: &str,
+        body: &ClaimSandbox,
+    ) -> Result<Response<SandboxClaim>> {
+        let url = self.url(&["v1", "sandboxes", id, "claim"])?;
+        let req = self.http.request(Method::POST, url);
+        let req = req.json(body);
         self.json(req).await
     }
 }
@@ -1701,7 +1742,7 @@ impl Fiscalbase {
         id: &str,
         idempotency_key: &str,
         options: &IssueOptions,
-    ) -> Result<Response<DocumentListDataItem>> {
+    ) -> Result<Response<Document>> {
         let mut url = self.url(&["v1", "ec", "drafts", id, "issue"])?;
         crate::client::query(&mut url, options, &["preview_id"])?;
         let req = self.http.request(Method::POST, url);
