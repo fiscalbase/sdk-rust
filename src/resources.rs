@@ -13,7 +13,7 @@ impl Documents<'_> {
         self.0.ec_list_documents(options).await
     }
     #[doc = "Retrieve a document of any type. `GET /v1/ec/documents/{id}`."]
-    pub async fn get(&self, id: &str) -> Result<Response<DocumentListDataItem>> {
+    pub async fn get(&self, id: &str) -> Result<Response<Document>> {
         self.0.ec_get_document(id).await
     }
     #[doc = "Download the authorized XML. `GET /v1/ec/documents/{id}/xml`."]

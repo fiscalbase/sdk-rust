@@ -917,6 +917,7 @@ pub struct PurchaseSettlement {
     pub issue_date: String,
     pub supplier: InvoiceBuyer,
     pub payments: Vec<InvoicePaymentsItem>,
+    pub iva_collected_by: String,
     #[serde(deserialize_with = "required_nullable")]
     pub reimbursement: Option<InvoiceReimbursement>,
     #[serde(deserialize_with = "required_nullable")]
@@ -1516,6 +1517,7 @@ pub struct PurchaseSettlementContent {
     pub issue_date: String,
     pub supplier: InvoiceBuyer,
     pub payments: Vec<InvoicePaymentsItem>,
+    pub iva_collected_by: String,
     #[serde(deserialize_with = "required_nullable")]
     pub reimbursement: Option<InvoiceReimbursement>,
     #[serde(deserialize_with = "required_nullable")]
@@ -2046,9 +2048,23 @@ pub struct QuoteUpdatedData {
     pub previous_attributes: BTreeMap<String, Value>,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DocumentList {
+    pub object: String,
+    pub data: Vec<Document>,
+    #[serde(deserialize_with = "required_nullable")]
+    pub next_cursor: Option<String>,
+    #[serde(deserialize_with = "required_nullable")]
+    pub prev_cursor: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub total_count: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offset: Option<i64>,
+}
+
 #[derive(Debug, Clone, Serialize)]
 #[serde(untagged)]
-pub enum DocumentListDataItem {
+pub enum Document {
     Invoice(Box<Invoice>),
     CreditNote(Box<CreditNote>),
     DebitNote(Box<DebitNote>),
@@ -2057,7 +2073,7 @@ pub enum DocumentListDataItem {
     PurchaseSettlement(Box<PurchaseSettlement>),
     Unknown(Value),
 }
-impl<'de> Deserialize<'de> for DocumentListDataItem {
+impl<'de> Deserialize<'de> for Document {
     fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
         let value = Value::deserialize(d)?;
         match value.get("type").and_then(Value::as_str) {
@@ -2088,23 +2104,9 @@ impl<'de> Deserialize<'de> for DocumentListDataItem {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct DocumentList {
-    pub object: String,
-    pub data: Vec<DocumentListDataItem>,
-    #[serde(deserialize_with = "required_nullable")]
-    pub next_cursor: Option<String>,
-    #[serde(deserialize_with = "required_nullable")]
-    pub prev_cursor: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub total_count: Option<i64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub offset: Option<i64>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DocumentPage {
     pub object: String,
-    pub data: Vec<DocumentListDataItem>,
+    pub data: Vec<Document>,
     #[serde(deserialize_with = "required_nullable")]
     pub next_cursor: Option<String>,
     #[serde(deserialize_with = "required_nullable")]
@@ -5187,12 +5189,28 @@ impl CreatePurchaseSettlementLinesItem {
     }
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub enum CreatePurchaseSettlementIvaCollectedBy {
+    #[serde(rename = "card_issuer")]
+    CardIssuer,
+    #[serde(rename = "supplier")]
+    Supplier,
+    #[serde(rename = "none")]
+    None,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct CreatePurchaseSettlement {
     pub supplier: CreateCreditNoteBuyer,
     pub lines: Vec<CreatePurchaseSettlementLinesItem>,
     pub payments: Vec<InvoicePayment>,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "present"
+    )]
+    pub iva_collected_by: Option<CreatePurchaseSettlementIvaCollectedBy>,
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -5240,6 +5258,12 @@ pub struct CreatePurchaseSettlement {
         default,
         deserialize_with = "present"
     )]
+    pub issue_date: Option<String>,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "present"
+    )]
     pub metadata: Option<BTreeMap<String, String>>,
     #[serde(
         skip_serializing_if = "Option::is_none",
@@ -5264,6 +5288,7 @@ impl CreatePurchaseSettlement {
             supplier,
             lines,
             payments,
+            iva_collected_by: None,
             reimbursement: None,
             negotiable: None,
             additional_discounts: None,
@@ -5271,6 +5296,7 @@ impl CreatePurchaseSettlement {
             additional_info: None,
             establishment: None,
             emission_point: None,
+            issue_date: None,
             metadata: None,
             deliver_to: None,
             simulate: None,
@@ -5301,6 +5327,12 @@ pub struct ResubmitPurchaseSettlement {
     pub supplier: CreateCreditNoteBuyer,
     pub lines: Vec<CreatePurchaseSettlementLinesItem>,
     pub payments: Vec<InvoicePayment>,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "present"
+    )]
+    pub iva_collected_by: Option<CreatePurchaseSettlementIvaCollectedBy>,
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -5360,6 +5392,7 @@ impl ResubmitPurchaseSettlement {
             supplier,
             lines,
             payments,
+            iva_collected_by: None,
             reimbursement: None,
             negotiable: None,
             additional_discounts: None,
@@ -6836,6 +6869,91 @@ pub struct Quota {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Sandbox {
+    pub object: String,
+    pub id: String,
+    pub status: String,
+    pub environment: String,
+    pub api_base_url: String,
+    pub console_url: String,
+    pub business: SandboxBusiness,
+    #[serde(deserialize_with = "required_nullable")]
+    pub api_key: Option<String>,
+    pub api_key_prefix: String,
+    pub expires_at: String,
+    pub claim_code_sent: bool,
+    pub claim_code_expires_at: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SandboxBusiness {
+    pub id: String,
+    pub ruc: String,
+    pub legal_name: String,
+    pub establishment: String,
+    pub emission_point: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CreateSandbox {
+    pub email: String,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "present"
+    )]
+    pub name: Option<String>,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "present"
+    )]
+    pub agent: Option<SandboxAgent>,
+}
+impl CreateSandbox {
+    pub fn new(email: impl Into<String>) -> Self {
+        Self {
+            email: email.into(),
+            name: None,
+            agent: None,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(deny_unknown_fields)]
+pub struct SandboxAgent {
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "present"
+    )]
+    pub client: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SandboxClaim {
+    pub object: String,
+    pub id: String,
+    pub status: String,
+    pub claimed_at: String,
+    pub console_url: String,
+    pub production_sign_up_url: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ClaimSandbox {
+    pub code: String,
+}
+impl ClaimSandbox {
+    pub fn new(code: impl Into<String>) -> Self {
+        Self { code: code.into() }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct WebhookDeliveryList {
     pub object: String,
     pub data: Vec<WebhookDelivery>,
@@ -7458,6 +7576,8 @@ pub enum CreateDraftSource {
     Composer,
     #[serde(rename = "counter")]
     Counter,
+    #[serde(rename = "paused_sale")]
+    PausedSale,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -7586,6 +7706,8 @@ pub struct ConvertQuote {
     )]
     pub invoice: Option<CreateInvoice>,
 }
+
+pub type DocumentListDataItem = Document;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub enum DocumentFiltersStatusString {
@@ -8042,6 +8164,12 @@ pub struct EcListProductsOptions {
         default,
         deserialize_with = "present"
     )]
+    pub code: Option<String>,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "present"
+    )]
     pub barcode: Option<String>,
     #[serde(
         skip_serializing_if = "Option::is_none",
@@ -8441,6 +8569,22 @@ pub struct EcListReceivedDocumentsOptions {
         deserialize_with = "present"
     )]
     pub updated_at_lte: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub enum EcGetAtsOptionsFrequency {
+    #[serde(rename = "monthly")]
+    Monthly,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct EcGetAtsOptions {
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "present"
+    )]
+    pub frequency: Option<EcGetAtsOptionsFrequency>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]

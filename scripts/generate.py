@@ -240,6 +240,8 @@ for name, schema in SCHEMAS.items():
     t = rust_type(schema, name, name in request_models, top=True)
     if t != name:
         models.append(f"pub type {name} = {t};")
+if "Document" in SCHEMAS and "DocumentListDataItem" not in reserved:
+    models.append("pub type DocumentListDataItem = Document;")
 
 
 resources = {}
